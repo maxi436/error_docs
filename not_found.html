@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">404 — Not Found</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* Zentriert den Inhalt perfekt ohne obere Navbar */
+    body {
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    main {
+      flex: unset;
+      padding: 0;
+      width: 100%;
+      max-width: 34rem;
+    }
+
+    /* Hauptkarte für die Fehlermeldung */
+    .error-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Kopfzeile: Status-Badge links, Fehlercode rechts */
+    .error-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .status-dot.error {
+      background-color: #ef4444;
+    }
+
+    .error-code {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Titel & Beschreibung */
+    .error-header h1 {
+      text-align: left;
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .error-header p {
+      font-size: 0.86rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    /* Technische Details als kompakte Tabelle */
+    .error-meta {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .meta-row span:first-child {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .meta-row span:last-child {
+      color: var(--text-primary);
+      text-align: right;
+      word-break: break-all;
+    }
+
+    /* Weißer Home-Button (exakter Stil wie auf deiner Startseite) */
+    .error-actions {
+      display: flex;
+    }
+
+    .error-actions a.btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    /* Dezenter Footer direkt unter der Karte */
+    footer {
+      padding: 1.25rem 0 0;
+    }
+  </style>
+</head>
+<body data-code="404">
+  <main>
+    <div class="error-card">
+      <div class="error-top">
+        <div class="error-badge">
+          <span class="status-dot error"></span>
+          <span id="err-tag">ERR_NOT_FOUND</span>
+        </div>
+        <span class="error-code" id="err-code">404</span>
+      </div>
+
+      <div class="error-header">
+        <h1 id="err-heading">Dead end. Nothing here.</h1>
+        <p id="err-desc">
+          The page you tried to reach doesn't exist, was renamed, or never existed in the first place.
+        </p>
+      </div>
+
+      <div class="error-meta">
+        <div class="meta-row">
+          <span>Path</span>
+          <span id="req-path">/unknown</span>
+        </div>
+        <div class="meta-row">
+          <span>Status</span>
+          <span id="err-status">404 Not Found</span>
+        </div>
+      </div>
+
+      <div class="error-actions">
+        <a href="/" class="btn-primary">Return to start page →</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>(C) 2026 maxi436</span>
+    </footer>
+  </main>
+
+  <script>
+    const code = document.body.dataset.code || '404';
+
+    const errors = {
+      '400': {
+        tag: 'ERR_BAD_REQUEST',
+        heading: 'Malformed request.',
+        desc: 'The server could not understand the request due to invalid syntax.',
+        status: '400 Bad Request'
+      },
+      '401': {
+        tag: 'ERR_UNAUTHORIZED',
+        heading: 'Authentication required.',
+        desc: 'You need valid credentials to access this resource.',
+        status: '401 Unauthorized'
+      },
+      '403': {
+        tag: 'ERR_FORBIDDEN',
+        heading: 'Access denied.',
+        desc: 'You do not have permission to view this directory or page.',
+        status: '403 Forbidden'
+      },
+      '404': {
+        tag: 'ERR_NOT_FOUND',
+        heading: 'Dead end. Nothing here.',
+        desc: "The page you tried to reach doesn't exist, was renamed, or never existed in the first place.",
+        status: '404 Not Found'
+      },
+      '500': {
+        tag: 'ERR_SERVER_FAULT',
+        heading: 'Internal server error.',
+        desc: 'The server encountered an unexpected condition and could not fulfill the request.',
+        status: '500 Internal Server Error'
+      },
+      '502': {
+        tag: 'ERR_BAD_GATEWAY',
+        heading: 'Upstream server offline.',
+        desc: 'The server received an invalid response from the upstream service.',
+        status: '502 Bad Gateway'
+      },
+      '503': {
+        tag: 'ERR_MAINTENANCE',
+        heading: 'Service unavailable.',
+        desc: 'The server is currently overloaded or undergoing scheduled maintenance.',
+        status: '503 Service Unavailable'
+      }
+    };
+
+    const current = errors[code] || errors['404'];
+
+    document.getElementById('page-title').textContent = `${code} — ${current.status.replace(code + ' ', '')} | maxi436`;
+    document.getElementById('err-tag').textContent = current.tag;
+    document.getElementById('err-code').textContent = code;
+    document.getElementById('err-heading').textContent = current.heading;
+    document.getElementById('err-desc').textContent = current.desc;
+    document.getElementById('err-status').textContent = current.status;
+    document.getElementById('req-path').textContent = window.location.pathname;
+  </script>
+
+</body>
+</html>
