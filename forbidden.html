@@ -225,7 +225,7 @@
 
     const current = errors[code] || errors['404'];
 
-    document.getElementById('page-title').textContent = `${code} — ${current.status.replace(code + ' ', '')} | maxi436`;
+    document.getElementById('page-title').textContent = `${code} — ${current.status.replace(code + ' ', '')}`;
     document.getElementById('err-tag').textContent = current.tag;
     document.getElementById('err-code').textContent = code;
     document.getElementById('err-heading').textContent = current.heading;
