@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">%%CODE%% \-\- %%SUFFIX%%</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-code="%%CODE%%">
+  <main>
+    <div class="error-card">
+      <div class="error-top">
+        <div class="error-badge">
+          <span class="status-dot error"></span>
+          <span id="err-tag">%%TAG%%</span>
+        </div>
+        <span class="error-code" id="err-code">%%CODE%%</span>
+      </div>
+
+      <div class="error-header">
+        <h1 id="err-heading">%%HEADING%%</h1>
+        <p id="err-desc">%%DESCRIPTION%%</p>
+      </div>
+
+      <div class="error-meta">
+        <div class="meta-row">
+          <span>Path</span>
+          <span id="req-path">/unknown</span>
+        </div>
+        <div class="meta-row">
+          <span>Status</span>
+          <span id="err-status">%%STATUS%%</span>
+        </div>
+      </div>
+
+      <div class="error-actions">
+        <a href="/" class="btn-primary">Return to start page \u2192</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>(C) 2026 maxi436</span>
+    </footer>
+  </main>
+</body>
+</html>
